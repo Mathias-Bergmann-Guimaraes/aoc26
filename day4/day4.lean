@@ -40,13 +40,21 @@ def solve1 (allBarcodes: (List String)): Nat :=
 
 def solve2 (allBarcodes: (List String)): Nat :=
   let barcoooooooooooode := allBarcodes.foldl
-    (fun acc x => x ++ acc)
+    (fun acc x => acc ++ x)
     ""
   minimalInstruction barcoooooooooooode.toList
+
+
 
 def readInput (path : System.FilePath) : IO (List (String)) := do
   let lines ← IO.FS.lines path
   return lines.toList
+
+#eval do
+  let input ← readInput "day4/input.txt"
+  return input.foldl
+    (fun acc x => acc ++ x)
+    ""
 
 #eval do
   let input ← readInput "day4/input.txt"
@@ -57,3 +65,9 @@ def readInput (path : System.FilePath) : IO (List (String)) := do
 #eval do
   let input ← readInput "day4/input.txt"
   return solve2 input
+
+
+def main : IO Unit := do
+  let input ← readInput "day4/input.txt"
+  IO.println (solve1 input)
+  IO.println (solve2 input)
